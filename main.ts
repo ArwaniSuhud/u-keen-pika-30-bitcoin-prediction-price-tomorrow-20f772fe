@@ -14,6 +14,10 @@ function forecast(): string {
 
 const out = process.env.MAKEFUN_OUTPUT_DIR ?? "/output";
 mkdirSync(out, { recursive: true });
+const text = forecast();
+if (text.length < 1 || text.length > 280) {
+  throw new Error(`entry must be 1 to 280 characters, got ${text.length}`);
+}
 const dest = `${out}/entry.txt`;
-writeFileSync(dest, forecast(), "utf8");
+writeFileSync(dest, text, "utf8");
 chmodSync(dest, 0o644);
